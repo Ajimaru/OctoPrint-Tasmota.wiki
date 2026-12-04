@@ -1,0 +1,30 @@
+## Guides
+
+- [Configuration](Configuration)
+  - [General options](Configuration#general-options)
+  - [Device options (Tasmota Editor)](Configuration#device-options-tasmota-editor)
+- [User Guide](User-Guide)
+  - [Navbar buttons](User-Guide#navbar-buttons)
+  - [How it works](User-Guide#how-it-works)
+  - [Energy graph](User-Guide#energy-graph)
+  - [Automatic switching](User-Guide#automatic-switching)
+  - [Example: safe shutdown of the Raspberry Pi](User-Guide#example-safe-shutdown-of-the-raspberry-pi)
+  - [Troubleshooting](User-Guide#troubleshooting)
+- [Development Guide](Development-Guide)
+  - [Setup](Development-Guide#setup)
+  - [Project layout](Development-Guide#project-layout)
+  - [Architecture](Development-Guide#architecture)
+  - [API](Development-Guide#api)
+  - [Releases](Development-Guide#releases)
+  - [Documentation and wiki sync](Development-Guide#documentation-and-wiki-sync)
+- [Code Reference](Code-Reference)
+
+## Project
+
+- [Home](Home)
+- [Repository](https://github.com/Ajimaru/OctoPrint-Tasmota)
+- [Releases](https://github.com/Ajimaru/OctoPrint-Tasmota/releases)
+- [Issues](https://github.com/Ajimaru/OctoPrint-Tasmota/issues)
+- [Discussions](https://github.com/Ajimaru/OctoPrint-Tasmota/discussions)
+- [Security policy](https://github.com/Ajimaru/OctoPrint-Tasmota/blob/master/SECURITY.md)
+- [License](https://github.com/Ajimaru/OctoPrint-Tasmota/blob/master/LICENSE)
