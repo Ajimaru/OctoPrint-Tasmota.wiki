@@ -10,7 +10,7 @@ monitoring and reads attached sensors. Settings are described on the
 
 ## Navbar buttons
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/f20ec2c6a3b8aec416122d284e807b614829fd00/assets/img/navbar.png" width="325" alt="Navbar with one icon per Tasmota device">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/190c6de93d913e6c6bf9cb8d2c98f85aca1b7677/assets/img/navbar.png" width="325" alt="Navbar with one icon per Tasmota device">
 
 Each device gets an icon in the navbar, coloured by its state (on, off, unknown). Click it to
 switch the device; with **Warning Prompt** on, the plugin asks first, and with **Warn While
@@ -37,15 +37,11 @@ small SQLite databases in the plugin's data folder.
 
 ## Energy graph
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/f20ec2c6a3b8aec416122d284e807b614829fd00/assets/img/energy.png" width="588" alt="Energy graph with total energy, current, power and cost">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/190c6de93d913e6c6bf9cb8d2c98f85aca1b7677/assets/img/energy.png" width="588" alt="Energy graph with total energy, current, power and cost">
 
 The **Tasmota** tab plots total energy, current, power and cost (total kWh × **Cost per
 kWh**) for devices with power monitoring, plus temperature and humidity of attached sensors.
 Pick the time range with **Start** and **End** and click **Update**; the legend can be toggled.
-
-> [!NOTE]
-> The Current and Power plots are labelled the wrong way round in the current version:
-> the plot titled "Current" shows the power in watts and vice versa.
 
 ## Automatic switching
 
@@ -61,7 +57,7 @@ Pick the time range with **Start** and **End** and click **Update**; the legend 
 
 ## Example: safe shutdown of the Raspberry Pi
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/f20ec2c6a3b8aec416122d284e807b614829fd00/assets/img/safe-shutdown.png" width="640" alt="Tasmota Editor configured for a safe Pi shutdown">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/190c6de93d913e6c6bf9cb8d2c98f85aca1b7677/assets/img/safe-shutdown.png" width="640" alt="Tasmota Editor configured for a safe Pi shutdown">
 
 With these options the plugin runs `sudo shutdown -h now` 5 seconds after the idle timeout is
 reached and sends the device a countdown command, so the plug switches off 60 seconds later,
