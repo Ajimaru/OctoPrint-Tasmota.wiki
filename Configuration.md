@@ -6,7 +6,7 @@ The settings are under **OctoPrint Settings → Tasmota**. The upper part lists 
 the lower part holds the options that apply to all of them. Each device has its own options
 in the **Tasmota Editor**.
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/6c0708a34938a559bf11fd1d98b4ab9a5f17d030/assets/img/settings.png" width="640" alt="Tasmota settings with device list and general options">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/ddb8e2b2822216c275b6fc2e605cef62772ab093/assets/img/settings.png" width="640" alt="Tasmota settings with device list and general options">
 
 > [!IMPORTANT]
 > - Tasmota firmware **5.11.0** or newer is required.
@@ -53,7 +53,7 @@ in the **Tasmota Editor**.
 
 ## Device options (Tasmota Editor)
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/6c0708a34938a559bf11fd1d98b4ab9a5f17d030/assets/img/device-editor.png" width="640" alt="Tasmota Editor with the options of one device">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/ddb8e2b2822216c275b6fc2e605cef62772ab093/assets/img/device-editor.png" width="640" alt="Tasmota Editor with the options of one device">
 
 ### Connection and appearance
 

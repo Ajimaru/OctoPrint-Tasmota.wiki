@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`6c0708a`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/6c0708a34938a559bf11fd1d98b4ab9a5f17d030)
+> Generated from the Python docstrings and JSDoc comments at commit [`ddb8e2b`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/ddb8e2b2822216c275b6fc2e605cef62772ab093)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_tasmota`](#octoprint_tasmota)
