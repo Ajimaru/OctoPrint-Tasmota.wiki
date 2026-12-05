@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`190c6de`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/190c6de93d913e6c6bf9cb8d2c98f85aca1b7677)
+> Generated from the Python docstrings and JSDoc comments at commit [`6c0708a`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/6c0708a34938a559bf11fd1d98b4ab9a5f17d030)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_tasmota`](#octoprint_tasmota)
@@ -215,7 +215,7 @@ View model behind the navbar buttons, the Tasmota tab and the settings.
 - `parameters` (Array): Injected settings, login state, files and access view models.
 
 <details>
-<summary>Members (33)</summary>
+<summary>Members (34)</summary>
 
 **`gcodeOnString(data)`**
 
@@ -242,6 +242,16 @@ Icon colour for the device's current state.
 - `data` (Object): Device.
 
 **Returns (string):** On, off or unknown colour.
+
+**`plugStateText(plug)`**
+
+Confirmation dialog text: the plug and its current state.
+
+**Parameters**
+
+- `plug` (Object): The selected plug.
+
+**Returns (string):** The localized sentence.
 
 **`self.filesViewModel.getAdditionalData(data)`**
 
