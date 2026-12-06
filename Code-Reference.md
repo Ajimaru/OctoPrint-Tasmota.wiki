@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`ddb8e2b`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/ddb8e2b2822216c275b6fc2e605cef62772ab093)
+> Generated from the Python docstrings and JSDoc comments at commit [`ed58608`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/ed586087a405da3da7141136d4df7d3622a6e376)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_tasmota`](#octoprint_tasmota)
@@ -168,6 +168,20 @@ _No docstring._
 
 </details>
 
+#### Functions
+
+<details>
+<summary>Functions (1)</summary>
+
+**`query_series(db_path, table, columns, start_date, end_date)`**
+
+Return one row per plug: "ip:idx", then comma-joined timestamps and values.
+
+A missing reading becomes an empty entry instead of being dropped, so every
+value list stays aligned with the timestamps.
+
+</details>
+
 ## JavaScript
 
 ### `octoprint_tasmota/static/js/ko.iconpicker.js`
@@ -215,7 +229,7 @@ View model behind the navbar buttons, the Tasmota tab and the settings.
 - `parameters` (Array): Injected settings, login state, files and access view models.
 
 <details>
-<summary>Members (34)</summary>
+<summary>Members (35)</summary>
 
 **`gcodeOnString(data)`**
 
@@ -312,6 +326,16 @@ Find the background colour an element effectively shows, so the graph matches th
 - `el` (Element): Element to inspect.
 
 **Returns (string):** CSS colour.
+
+**`splitSeries(csv)`**
+
+Split a comma-joined series from the API into plot values.
+
+**Parameters**
+
+- `csv` (?string): Values joined by commas; empty entries are missing readings.
+
+**Returns (?Array):** The values with missing readings as null (a gap in the plot), or null when the whole series is missing.
 
 **`plotEnergyData()`**
 
