@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`ed58608`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/ed586087a405da3da7141136d4df7d3622a6e376)
+> Generated from the Python docstrings and JSDoc comments at commit [`7361b72`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/7361b723055d10a0e908164239bb581ad93b508e)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_tasmota`](#octoprint_tasmota)
@@ -17,7 +17,7 @@
 Bases: `octoprint.plugin.SettingsPlugin`, `octoprint.plugin.AssetPlugin`, `octoprint.plugin.TemplatePlugin`, `octoprint.plugin.SimpleApiPlugin`, `octoprint.plugin.StartupPlugin`, `octoprint.plugin.ProgressPlugin`, `octoprint.plugin.EventHandlerPlugin`
 
 <details>
-<summary>Methods (35)</summary>
+<summary>Methods (36)</summary>
 
 **`on_startup(host, port)`**
 
@@ -82,6 +82,12 @@ _No docstring._
 **`check_status(plugip, plugidx)`**
 
 _No docstring._
+
+**`set_dimmer(plugip, plugidx, value)`**
+
+Set the brightness (0-100) of a dimmable plug and return its fresh status,
+or None if the plug is unknown or not dimmable. 0 is sent as Power off:
+"Dimmer 0" would be stored, and the next power on would stay dark.
 
 **`checkSetOption26(plugip, username, password)`**
 
@@ -229,7 +235,7 @@ View model behind the navbar buttons, the Tasmota tab and the settings.
 - `parameters` (Array): Injected settings, login state, files and access view models.
 
 <details>
-<summary>Members (35)</summary>
+<summary>Members (37)</summary>
 
 **`gcodeOnString(data)`**
 
@@ -404,6 +410,26 @@ Switch a device from its navbar button, depending on its current state.
 **Parameters**
 
 - `data` (Object): Device to power on.
+
+**`dimmerText(data)`**
+
+Brightness of a dimmable device for the slider label.
+
+**Parameters**
+
+- `data` (Object): Device.
+
+**Returns (string):** Brightness in percent, or "-" while unknown.
+
+**`setDimmer(data, event)`**
+
+Send the slider's brightness to a dimmable device. Bound to "change",
+so a drag sends one command when the slider is released.
+
+**Parameters**
+
+- `data` (Object): Device.
+- `event` (Event): Change event of the range input.
 
 **`sendTurnOn(data)`**
 

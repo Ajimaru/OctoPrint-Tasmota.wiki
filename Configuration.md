@@ -6,7 +6,7 @@ The settings are under **OctoPrint Settings → Tasmota**. The upper part lists 
 the lower part holds the options that apply to all of them. Each device has its own options
 in the **Tasmota Editor**.
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/ed586087a405da3da7141136d4df7d3622a6e376/assets/img/settings.png" width="640" alt="Tasmota settings with device list and general options">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/7361b723055d10a0e908164239bb581ad93b508e/assets/img/settings.png" width="640" alt="Tasmota settings with device list and general options">
 
 > [!IMPORTANT]
 > - Tasmota firmware **5.11.0** or newer is required.
@@ -53,7 +53,7 @@ in the **Tasmota Editor**.
 
 ## Device options (Tasmota Editor)
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/ed586087a405da3da7141136d4df7d3622a6e376/assets/img/device-editor.png" width="640" alt="Tasmota Editor with the options of one device">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/7361b723055d10a0e908164239bb581ad93b508e/assets/img/device-editor.png" width="640" alt="Tasmota Editor with the options of one device">
 
 ### Connection and appearance
 
@@ -68,6 +68,7 @@ in the **Tasmota Editor**.
 | LED                            | The device drives an LED or WS2812 strip; enter the brightness in percent.                  |
 | On / Off / Unknown Color       | Colour of the navbar icon per state.                                                        |
 | Icon Class                     | A [Font Awesome](https://fontawesome.com/icons?d=gallery&m=free) icon class.                |
+| Dimmer                         | Single-channel dimmable light: adds a brightness slider next to the navbar button.          |
 
 ### Automation
 

@@ -12,17 +12,22 @@ The interface follows OctoPrint's language setting; English and German are inclu
 
 ## Navbar buttons
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/ed586087a405da3da7141136d4df7d3622a6e376/assets/img/navbar.png" width="325" alt="Navbar with one icon per Tasmota device">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/7361b723055d10a0e908164239bb581ad93b508e/assets/img/navbar.png" width="325" alt="Navbar with one icon per Tasmota device">
 
 Each device gets an icon in the navbar, coloured by its state (on, off, unknown). Click it to
 switch the device; with **Warning Prompt** on, the plugin asks first, and with **Warn While
 Printing** also during a print.
 
+Devices marked as **Dimmer** get a small arrow next to their icon. It opens a slider that sets
+the brightness from 1 to 100 % (Tasmota's `Dimmer` command); the value is sent when the slider
+is released and is also shown in the icon's tooltip. Lights with several separately dimmable
+channels are not supported.
+
 ## How it works
 
 ```mermaid
 flowchart LR
-    ui["Navbar buttons<br/>and settings"] -- "turnOn / turnOff" --> plugin["Tasmota plugin"]
+    ui["Navbar buttons<br/>and settings"] -- "turnOn / turnOff<br/>setDimmer" --> plugin["Tasmota plugin"]
     events["OctoPrint events<br/>connect · upload · error<br/>disconnect · print done"] --> plugin
     gcode["G-code<br/>M80 / M81"] --> plugin
     temps["Temperatures"] -- "thermal runaway" --> plugin
@@ -39,7 +44,7 @@ small SQLite databases in the plugin's data folder.
 
 ## Energy graph
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/ed586087a405da3da7141136d4df7d3622a6e376/assets/img/energy.png" width="588" alt="Energy graph with total energy, current, power and cost">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/7361b723055d10a0e908164239bb581ad93b508e/assets/img/energy.png" width="588" alt="Energy graph with total energy, current, power and cost">
 
 The **Tasmota** tab plots total energy, current, power and cost (total kWh × **Cost per
 kWh**) for devices with power monitoring, plus temperature and humidity of attached sensors.
@@ -61,7 +66,7 @@ and a single missing reading leaves a gap in its curve.
 
 ## Example: safe shutdown of the Raspberry Pi
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/ed586087a405da3da7141136d4df7d3622a6e376/assets/img/safe-shutdown.png" width="640" alt="Tasmota Editor configured for a safe Pi shutdown">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/7361b723055d10a0e908164239bb581ad93b508e/assets/img/safe-shutdown.png" width="640" alt="Tasmota Editor configured for a safe Pi shutdown">
 
 With these options the plugin runs `sudo shutdown -h now` 5 seconds after the idle timeout is
 reached and sends the device a countdown command, so the plug switches off 60 seconds later,
