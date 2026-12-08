@@ -12,7 +12,7 @@ The interface follows OctoPrint's language setting; English and German are inclu
 
 ## Navbar buttons
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/7361b723055d10a0e908164239bb581ad93b508e/assets/img/navbar.png" width="325" alt="Navbar with one icon per Tasmota device">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/c3270689a88646e180a2020708db015d02db455c/assets/img/navbar.png" width="325" alt="Navbar with one icon per Tasmota device">
 
 Each device gets an icon in the navbar, coloured by its state (on, off, unknown). Click it to
 switch the device; with **Warning Prompt** on, the plugin asks first, and with **Warn While
@@ -44,7 +44,7 @@ small SQLite databases in the plugin's data folder.
 
 ## Energy graph
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/7361b723055d10a0e908164239bb581ad93b508e/assets/img/energy.png" width="588" alt="Energy graph with total energy, current, power and cost">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/c3270689a88646e180a2020708db015d02db455c/assets/img/energy.png" width="588" alt="Energy graph with total energy, current, power and cost">
 
 The **Tasmota** tab plots total energy, current, power and cost (total kWh × **Cost per
 kWh**) for devices with power monitoring, plus temperature and humidity of attached sensors.
@@ -66,7 +66,7 @@ and a single missing reading leaves a gap in its curve.
 
 ## Example: safe shutdown of the Raspberry Pi
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/7361b723055d10a0e908164239bb581ad93b508e/assets/img/safe-shutdown.png" width="640" alt="Tasmota Editor configured for a safe Pi shutdown">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/c3270689a88646e180a2020708db015d02db455c/assets/img/safe-shutdown.png" width="640" alt="Tasmota Editor configured for a safe Pi shutdown">
 
 With these options the plugin runs `sudo shutdown -h now` 5 seconds after the idle timeout is
 reached and sends the device a countdown command, so the plug switches off 60 seconds later,
@@ -86,4 +86,7 @@ the device has been checked recently, and pick a time range that contains data.
 
 ### More information
 
-Enable **debug logging** and look at `plugin_tasmota_debug.log`.
+Enable **debug logging** and look at `plugin_tasmota_debug.log`. Failed device requests are
+always logged with the device and the error type; the full traceback is only written with debug
+logging on. Device passwords never appear in the log: they are replaced by one `*` per
+character, so you can still check that the expected password length was sent.

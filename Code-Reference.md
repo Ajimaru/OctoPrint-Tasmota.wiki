@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`7361b72`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/7361b723055d10a0e908164239bb581ad93b508e)
+> Generated from the Python docstrings and JSDoc comments at commit [`c327068`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/c3270689a88646e180a2020708db015d02db455c)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_tasmota`](#octoprint_tasmota)
@@ -11,6 +11,21 @@
 ## Python
 
 ### `octoprint_tasmota`
+
+#### class `RedactingFormatter`
+
+Bases: `logging.Formatter`
+
+Formatter that masks device passwords, tracebacks included.
+
+<details>
+<summary>Methods (1)</summary>
+
+**`format(record)`**
+
+_No docstring._
+
+</details>
 
 #### class `tasmotaPlugin`
 
@@ -177,7 +192,11 @@ _No docstring._
 #### Functions
 
 <details>
-<summary>Functions (1)</summary>
+<summary>Functions (2)</summary>
+
+**`redact_credentials(text)`**
+
+Replace device passwords in a log text by one * per character.
 
 **`query_series(db_path, table, columns, start_date, end_date)`**
 
