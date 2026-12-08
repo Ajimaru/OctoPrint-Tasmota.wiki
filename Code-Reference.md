@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`c327068`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/c3270689a88646e180a2020708db015d02db455c)
+> Generated from the Python docstrings and JSDoc comments at commit [`8e189ca`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/8e189ca4c81ccc08605fd68a7f64420d47e4dd8c)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_tasmota`](#octoprint_tasmota)
@@ -29,16 +29,20 @@ _No docstring._
 
 #### class `tasmotaPlugin`
 
-Bases: `octoprint.plugin.SettingsPlugin`, `octoprint.plugin.AssetPlugin`, `octoprint.plugin.TemplatePlugin`, `octoprint.plugin.SimpleApiPlugin`, `octoprint.plugin.StartupPlugin`, `octoprint.plugin.ProgressPlugin`, `octoprint.plugin.EventHandlerPlugin`
+Bases: `octoprint.plugin.SettingsPlugin`, `octoprint.plugin.AssetPlugin`, `octoprint.plugin.TemplatePlugin`, `octoprint.plugin.SimpleApiPlugin`, `octoprint.plugin.StartupPlugin`, `octoprint.plugin.ProgressPlugin`, `octoprint.plugin.ShutdownPlugin`, `octoprint.plugin.EventHandlerPlugin`
 
 <details>
-<summary>Methods (36)</summary>
+<summary>Methods (37)</summary>
 
 **`on_startup(host, port)`**
 
 _No docstring._
 
 **`on_after_startup()`**
+
+_No docstring._
+
+**`on_shutdown()`**
 
 _No docstring._
 
@@ -211,7 +215,9 @@ value list stays aligned with the timestamps.
 
 ### `octoprint_tasmota/static/js/ko.iconpicker.js`
 
-Knockout binding `iconpicker` for the icon field of the device editor.
+Knockout binding `tasmotaIconpicker` for the icon field of the device editor.
+Binding and bundled library use a plugin-specific name, so another plugin's
+iconpicker cannot replace them.
 
 <details>
 <summary>Members (2)</summary>
@@ -254,7 +260,7 @@ View model behind the navbar buttons, the Tasmota tab and the settings.
 - `parameters` (Array): Injected settings, login state, files and access view models.
 
 <details>
-<summary>Members (37)</summary>
+<summary>Members (42)</summary>
 
 **`gcodeOnString(data)`**
 
@@ -378,6 +384,32 @@ OctoPrint callback: draw the graph when the Tasmota tab opens.
 
 - `current` (string): Selector of the tab now shown.
 - `previous` (string): Selector of the tab shown before.
+
+**`graphWindowMinutes()`**
+
+Length of the selected graph range in minutes.
+
+**Returns (number|undefined):** Minutes, or undefined for an invalid range.
+
+**`refreshGraph()`**
+
+Redraw the graph. A range that ends "now" moves along; a range picked
+by hand in the past is left as it is.
+
+**`graphRefreshMinutes()`**
+
+Refresh interval of the open graph: the polling interval, as new
+readings only arrive with polling.
+
+**Returns (number):** Minutes, or 0 when polling is off.
+
+**`startGraphRefresh()`**
+
+Start redrawing the open graph at the polling interval.
+
+**`stopGraphRefresh()`**
+
+Stop redrawing the graph, e.g. when its tab is closed.
 
 **`addPlug()`**
 
