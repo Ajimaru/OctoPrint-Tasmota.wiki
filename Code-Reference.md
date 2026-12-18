@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`e903d90`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/e903d90f682972980eb7a2fb0b580735c4a3b409)
+> Generated from the Python docstrings and JSDoc comments at commit [`8a5b482`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/8a5b4822ad206d47451017aada269a748189b2db)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_tasmota`](#octoprint_tasmota)
@@ -312,17 +312,17 @@ Extend the file list's details with model size, filament and the estimated power
 
 Tell the server to switch power off on idle on or off, following the toggle.
 
-**`onToggleAutomaticShutdown(data)`**
+**`onToggleAutomaticShutdown(_data)`**
 
 Toggle power off on idle from the sidebar button.
 
-**`abortShutdown(abortShutdownValue)`**
+**`abortShutdown(_abortShutdownValue)`**
 
 Close the power-off countdown and ask the server to cancel it.
 
 **Parameters**
 
-- `abortShutdownValue` (any): Value passed by the countdown notice.
+- `_abortShutdownValue` (any): Value passed by the countdown notice.
 
 **`onBeforeBinding()`**
 
@@ -332,7 +332,7 @@ OctoPrint callback: load the device list from the settings.
 
 OctoPrint callback: check the state of every device.
 
-**`onEventSettingsUpdated(payload)`**
+**`onEventSettingsUpdated(_payload)`**
 
 OctoPrint event: reload the settings and the device list after a save.
 
