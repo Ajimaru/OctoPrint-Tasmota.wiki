@@ -12,7 +12,7 @@ The interface follows OctoPrint's language setting; English and German are inclu
 
 ## Navbar buttons
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/923fd08c85c01b9def5be14756f97239a0f04ffb/assets/img/navbar.png" width="325" alt="Navbar with one icon per Tasmota device">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/880ed7dd10574bb85ce681774aaf8662e9475d13/assets/img/navbar.png" width="325" alt="Navbar with one icon per Tasmota device">
 
 Each device gets an icon in the navbar, coloured by its state (on, off, unknown). Click it to
 switch the device; with **Warning Prompt** or **Always Confirm Off** on, the plugin asks first,
@@ -49,7 +49,7 @@ small SQLite databases in the plugin's data folder.
 
 ## Energy graph
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/923fd08c85c01b9def5be14756f97239a0f04ffb/assets/img/energy.png" width="588" alt="Energy graph with total energy, current, power and cost">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/880ed7dd10574bb85ce681774aaf8662e9475d13/assets/img/energy.png" width="588" alt="Energy graph with total energy, current, power and cost">
 
 The **Tasmota** tab plots total energy, current, power and cost (total kWh × **Cost per
 kWh**) for devices with power monitoring, plus temperature and humidity of attached sensors.
@@ -76,7 +76,7 @@ and a single missing reading leaves a gap in its curve.
 
 ## Example: safe shutdown of the Raspberry Pi
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/923fd08c85c01b9def5be14756f97239a0f04ffb/assets/img/safe-shutdown.png" width="640" alt="Tasmota Editor configured for a safe Pi shutdown">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-Tasmota/880ed7dd10574bb85ce681774aaf8662e9475d13/assets/img/safe-shutdown.png" width="640" alt="Tasmota Editor configured for a safe Pi shutdown">
 
 With these options the plugin runs `sudo shutdown -h now` 5 seconds after the idle timeout is
 reached and sends the device a countdown command, so the plug switches off 60 seconds later,

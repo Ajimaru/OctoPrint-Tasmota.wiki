@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`923fd08`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/923fd08c85c01b9def5be14756f97239a0f04ffb)
+> Generated from the Python docstrings and JSDoc comments at commit [`880ed7d`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/880ed7dd10574bb85ce681774aaf8662e9475d13)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_tasmota`](#octoprint_tasmota)
@@ -11,6 +11,11 @@
 ## Python
 
 ### `octoprint_tasmota`
+
+OctoPrint-Tasmota: control Tasmota smart plugs from OctoPrint.
+
+Switches plugs manually, by G-code, @-commands and events, powers off when idle
+or on thermal runaway, and records energy and sensor data in SQLite databases.
 
 #### class `RedactingFormatter`
 
@@ -23,7 +28,7 @@ Formatter that masks device passwords, tracebacks included.
 
 **`format(record)`**
 
-_No docstring._
+Format the record and mask device passwords in the result.
 
 </details>
 
@@ -31,76 +36,103 @@ _No docstring._
 
 Bases: `octoprint.plugin.SettingsPlugin`, `octoprint.plugin.AssetPlugin`, `octoprint.plugin.TemplatePlugin`, `octoprint.plugin.SimpleApiPlugin`, `octoprint.plugin.StartupPlugin`, `octoprint.plugin.ProgressPlugin`, `octoprint.plugin.ShutdownPlugin`, `octoprint.plugin.EventHandlerPlugin`
 
+OctoPrint plugin that controls Tasmota smart plugs.
+
 <details>
 <summary>Methods (37)</summary>
 
 **`on_startup(host, port)`**
 
-_No docstring._
+Set up the debug log file handler and the plugin's databases.
 
 **`on_after_startup()`**
 
-_No docstring._
+Start status polling (if enabled) and the idle and keepalive timers.
 
 **`on_shutdown()`**
 
-_No docstring._
+Cancel the polling and keepalive timers without blocking.
 
 **`get_settings_defaults()`**
 
-_No docstring._
+Return the default plugin settings.
 
 **`on_settings_load()`**
 
-_No docstring._
+Return the settings, without device passwords for users who cannot edit
+them.
 
 **`on_settings_save(data)`**
 
-_No docstring._
+Save the settings and update logging, polling and the idle timer
+accordingly.
 
 **`get_settings_version()`**
 
-_No docstring._
+Return the current settings schema version.
 
 **`on_settings_migrate(target, current=None)`**
 
-_No docstring._
+Migrate the stored plug settings to the current schema version.
+
+**Parameters**
+
+- `target`: Settings version to migrate to.
+- `current`: Stored settings version, or None if there is none.
 
 **`get_assets()`**
 
-_No docstring._
+Return the plugin's JavaScript and CSS assets for the running OctoPrint
+version.
 
 **`is_template_autoescaped()`**
 
-_No docstring._
+Enable autoescaping for the plugin's templates.
 
 **`get_template_configs()`**
 
-_No docstring._
+Register the navbar, settings, tab and sidebar templates.
 
 **`on_print_progress(storage, path, progress)`**
 
-_No docstring._
+Reset the idle timer while a print makes progress.
 
 **`on_event(event, payload)`**
 
-_No docstring._
+Switch plugs and manage the idle timer in response to OctoPrint events.
 
 **`turn_on(plugip, plugidx)`**
 
-_No docstring._
+Turn a plug on, optionally with a delayed backlog command, and report the
+state.
+
+**Parameters**
+
+- `plugip`: Host of the plug.
+- `plugidx`: Relay index on the plug.
 
 **`turn_off(plugip, plugidx)`**
 
-_No docstring._
+Turn a plug off, optionally with a delayed backlog command, and report the
+state.
+
+**Parameters**
+
+- `plugip`: Host of the plug.
+- `plugidx`: Relay index on the plug.
 
 **`check_statuses()`**
 
-_No docstring._
+Check the state of every configured plug, pruning the databases once a day.
 
 **`check_status(plugip, plugidx)`**
 
-_No docstring._
+Query a plug's power and sensor state and send it to the frontend.
+
+**Parameters**
+
+- `plugip`: Host of the plug.
+- `plugidx`: Relay index on the plug.
 
 **`set_dimmer(plugip, plugidx, value)`**
 
@@ -110,67 +142,83 @@ or None if the plug is unknown or not dimmable. 0 is sent as Power off:
 
 **`checkSetOption26(plugip, username, password)`**
 
-_No docstring._
+Return the plug's SetOption26 response (relay numbering for single relays).
 
 **`setSetOption26(plugip, username, password)`**
 
-_No docstring._
+Enable SetOption26 on the plug and return its response.
 
 **`get_api_commands()`**
 
-_No docstring._
+Return the simple API commands and their required parameters.
 
 **`on_api_command(command, data)`**
 
-_No docstring._
+Handle a simple API command; requires the control permission.
+
+checkSetOption26 and setSetOption26 also require the settings
+permission, because they contact the host and credentials from the request.
 
 **`on_api_get(request)`**
 
-_No docstring._
+Return energy data or trigger a status check; needs the view permission.
 
 **`is_api_protected()`**
 
-_No docstring._
+Restrict the simple API to logged-in users.
 
 **`gcode_off(plug)`**
 
-_No docstring._
+Turn a plug off from G-code unless it warns while the printer is printing.
 
 **`gcode_on(plug)`**
 
-_No docstring._
+Turn a plug on from G-code.
 
 **`gcode_led(plugip, led_data)`**
 
-_No docstring._
+Set the color and brightness of the LED plugs from an M150 command.
+
+**Parameters**
+
+- `plugip`: Host of the LED plug.
+- `led_data`: Parsed LEDRed, LEDGreen, LEDBlue, LEDWhite and LEDBrightness values.
 
 **`process_echo(comm, line, *args, **kwargs)`**
 
-_No docstring._
+Received-line hook: turn a TASMOTA_M150 echo into an LED command.
+
+**Returns:** The unchanged line.
 
 **`processGCODE(comm_instance, phase, cmd, cmd_type, gcode, *args, **kwargs)`**
 
-_No docstring._
+Queuing hook: handle M80/M81 plug commands and M150 LED commands.
 
 **`processAtCommand(comm_instance, phase, command, parameters, tags=None, *args, **kwargs)`**
 
-_No docstring._
+@-command hook: handle the TASMOTA* commands for idle power off and plugs.
 
 **`check_temps(parsed_temps)`**
 
-_No docstring._
+Power off the thermal runaway plugs when a bed or tool temperature is too high.
+
+**Parameters**
+
+- `parsed_temps`: Temperatures as parsed by OctoPrint, keyed by heater.
 
 **`monitor_temperatures(comm, parsed_temps)`**
 
-_No docstring._
+Temperature hook: check for thermal runaway in a separate thread.
+
+**Returns:** The unchanged parsed_temps.
 
 **`lookup(dic, key, *keys)`**
 
-_No docstring._
+Return the value at a nested key path in dicts, or None.
 
 **`plug_search(list, key1, value1, key2, value2)`**
 
-_No docstring._
+Return the first plug whose two given keys match the values, or None.
 
 **`deep_get(d, keys, default=None)`**
 
@@ -185,11 +233,11 @@ deep_get(d, ['meta', 'garbage'], default='-') # => '-'
 
 **`get_additional_permissions(*args, **kwargs)`**
 
-_No docstring._
+Register the plugin's control and view permissions.
 
 **`get_update_information()`**
 
-_No docstring._
+Provide the softwareupdate check configuration for this plugin.
 
 </details>
 
