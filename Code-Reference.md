@@ -1,12 +1,12 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`880ed7d`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/880ed7dd10574bb85ce681774aaf8662e9475d13)
+> Generated from the Python docstrings and JSDoc comments at commit [`5d9fb39`](https://github.com/Ajimaru/OctoPrint-Tasmota/commit/5d9fb393773dccfc308b16081a5044128c4e41ef)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_tasmota`](#octoprint_tasmota)
 
-**JavaScript:** [`octoprint_tasmota/static/js/ko.iconpicker.js`](#octoprint_tasmotastaticjskoiconpickerjs) · [`octoprint_tasmota/static/js/tasmota.js`](#octoprint_tasmotastaticjstasmotajs)
+**JavaScript:** [`octoprint_tasmota/static/js/ko.iconpicker.js`](#octoprint_tasmotastaticjskoiconpickerjs) · [`octoprint_tasmota/static/js/settings_help.js`](#octoprint_tasmotastaticjssettings_helpjs) · [`octoprint_tasmota/static/js/tasmota.js`](#octoprint_tasmotastaticjstasmotajs)
 
 ## Python
 
@@ -39,7 +39,7 @@ Bases: `octoprint.plugin.SettingsPlugin`, `octoprint.plugin.AssetPlugin`, `octop
 OctoPrint plugin that controls Tasmota smart plugs.
 
 <details>
-<summary>Methods (37)</summary>
+<summary>Methods (38)</summary>
 
 **`on_startup(host, port)`**
 
@@ -84,6 +84,10 @@ Migrate the stored plug settings to the current schema version.
 
 Return the plugin's JavaScript and CSS assets for the running OctoPrint
 version.
+
+**`get_template_vars()`**
+
+Expose the plugin version to the settings header.
 
 **`is_template_autoescaped()`**
 
@@ -288,6 +292,46 @@ update the control when the view model changes
 
 - `element` (Element): Bound input element.
 - `valueAccessor` (Function): Returns the bound observable.
+
+</details>
+
+### `octoprint_tasmota/static/js/settings_help.js`
+
+"?" help icons in the settings. This file and css/settings_help.css are the same in
+all of Ajimaru's plugins except for the prefix, which keeps plugins with different
+versions of it from getting in each other's way. The icons come from the help()
+macro at the top of the settings template.
+
+<details>
+<summary>Members (4)</summary>
+
+**`getBubble()`**
+
+Return the bubble that shows the help text, creating it on first use. It sits in
+the body, so neither the dialog's scroll area nor a dimmed section affects it.
+
+**Returns (HTMLElement):** The bubble.
+
+**`placeBubble(icon)`**
+
+Place the bubble above an icon, or below it without enough room above, and keep it
+inside the window.
+
+**Parameters**
+
+- `icon` (HTMLElement): The icon whose help is shown.
+
+**`hideHelp()`**
+
+Hide the bubble.
+
+**`showHelp(icon)`**
+
+Show the help text of an icon.
+
+**Parameters**
+
+- `icon` (HTMLElement): The hovered, focused or tapped icon.
 
 </details>
 
